@@ -1,0 +1,69 @@
+name: Sync CRDITO releases
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+permissions:
+  contents: write
+concurrency: crdito-release-sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: github.repository == 'AROLLCHEN/CRDITO' || github.repository == 'AROLLCHEN/CRDITO-Releases'
+    steps:
+      - name: Copy missing stable releases and verify both assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import hashlib, json, os, pathlib, re, subprocess, tempfile
+          dst = os.environ['GITHUB_REPOSITORY']
+          main = 'AROLLCHEN/CRDITO'
+          src = main if dst != main else main + '-Releases'
+          def gh(*args):
+              return subprocess.check_output(['gh', *args], text=True)
+          def releases(repo):
+              pages = json.loads(gh('api', '--paginate', '--slurp', f'repos/{repo}/releases?per_page=100'))
+              return {r['tag_name']:r for page in pages for r in page
+                      if re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+', r['tag_name']) and not r['prerelease']}
+          def version(tag):
+              return tuple(map(int, tag[1:].split('.')))
+          def assets(r):
+              return {a['name']:a['digest'] for a in r['assets'] if a['state']=='uploaded'}
+          targets = {'v1.0.9':'dc3e3d0e77af567fe065190efbcd5e9a11e2ac88',
+                     'v1.0.10':'46ac87704f123f3be9babc4427160cca764338db',
+                     'v1.0.11':'3dea4cf385fb9db4805d203cab76e8e553b0d765'}
+          local = releases(dst)
+          latest = max((version(t) for t,r in local.items() if not r['draft']), default=(0,0,0))
+          for tag,r in sorted(releases(src).items(),key=lambda x:version(x[0])):
+              if r['draft'] or version(tag)<(1,0,8): continue
+              if tag in local and not local[tag]['draft']: continue
+              exe = f'CRDITO-Setup-{tag[1:]}-win-x64.exe'
+              names = [exe,exe+'.sha256']
+              expected = assets(r)
+              if not all(expected.get(n) for n in names): continue
+              with tempfile.TemporaryDirectory() as d:
+                  os.chdir(d)
+                  gh('release','download',tag,'-R',src,'-p',exe,'-p',names[1])
+                  for n in names:
+                      with open(n,'rb') as f:
+                          if 'sha256:'+hashlib.file_digest(f,'sha256').hexdigest()!=expected[n]:
+                              raise ValueError(n)
+                  if pathlib.Path(names[1]).read_text().split()[0].lower()!=expected[exe][7:]:
+                      raise ValueError('checksum mismatch')
+                  marker = f'<!-- mirrored from {src}/{tag} -->'
+                  if tag in local:
+                      if marker not in (local[tag]['body'] or ''): continue
+                  else:
+                      pathlib.Path('notes.md').write_text((r['body'] or '')+'\n\n'+marker)
+                      target = targets.get(tag,'main') if dst==main else 'main'
+                      gh('release','create',tag,'-R',dst,'--draft','--target',target,'--title',r['name'] or tag,'-F','notes.md')
+                  for n in names:
+                      if n not in assets(local.get(tag,{'assets':[]})):
+                          gh('release','upload',tag,n,'-R',dst)
+                  check = json.loads(gh('release','view',tag,'-R',dst,'--json','assets'))
+                  if assets(check)!={n:expected[n] for n in names}: raise ValueError(tag)
+                  gh('release','edit',tag,'-R',dst,'--draft=false','--latest='+str(version(tag)>latest).lower())
+                  print('Verified',tag)
+                  os.chdir(os.environ['GITHUB_WORKSPACE'])
