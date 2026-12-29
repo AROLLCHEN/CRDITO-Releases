@@ -23,7 +23,7 @@ This notice does not change, replace, or restrict those terms.
 | NPNP | npnp.exe | Apache-2.0 | `external/npnp/LICENSE-APACHE` |
 | [npnp by Ref42](https://github.com/ref42/npnp) | 3.1.0 modified, crdito-pcb.exe | npnp Non-Commercial Share-Alike License v1.0 | licenses/npnp310.txt |
 
-The modified 3.1.0 backend is for non-commercial use only unless Ref42 gives prior written permission. Its source and license are available at https://github.com/AROLLCHEN/CRDITO/tree/v1.0.14/external/npnp310 and the legacy dependency is in external/npnp. Changes include combined AD export, pad handling, model alignment, STEP logo processing and English metadata commands.
+The modified 3.1.0 backend is for non-commercial use only unless Ref42 gives prior written permission. Its source and license are available at https://github.com/AROLLCHEN/CRDITO/tree/v1.0.15/external/npnp310 and the legacy dependency is in external/npnp. Changes include combined AD export, pad handling, model alignment, STEP logo processing and English metadata commands.
 
 The packaged `OriginalCircuit.Altium` dependency is based on the upstream
 AltiumSharp repository. Its Apache-2.0 license is preserved at

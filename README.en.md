@@ -1,15 +1,10 @@
-<h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="src/Lcsc2Ad.App/Assets/Crdito-dark.svg">
-    <img src="src/Lcsc2Ad.App/Assets/Crdito.svg" width="42" height="42" align="absmiddle" alt="">
-  </picture> CRDITO
-</h1>
 <p align="center">
-  <strong>JLC / LCSC parts for Altium and Cadence</strong><br>
-  Inspect footprints and 3D models, place parts or build a library from a BOM.
+  <img src="docs/images/crdito-flow.svg" width="100%" alt="CRDITO · Component Workbench">
 </p>
+<h1 align="center">From an LCSC part number to a placed symbol</h1>
+<p align="center">Inspect the product photo, schematic, footprint and 3D model together. Place in Altium Designer or OrCAD Capture, or turn a BOM into a library.</p>
 <p align="center">
-  <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.14/CRDITO-Setup-1.0.14-win-x64.exe"><strong>Download x64</strong></a>
+  <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.15/CRDITO-Setup-1.0.15-win-x64.exe"><strong>Download x64</strong></a>
   &nbsp;·&nbsp; <a href="docs/user-guide.md">Guide (中文)</a>
   &nbsp;·&nbsp; <a href="https://github.com/AROLLCHEN/CRDITO/issues">Issues</a>
 </p>
@@ -21,6 +16,21 @@
     <img src="docs/images/crdito-light.png" width="100%" alt="STM32F030C8T6 results, footprint dimensions and AD library export">
   </picture>
 </p>
+
+### Try a dual op amp
+
+<table>
+<tr><th width="33%">01 · Find</th><th width="34%">02 · Inspect</th><th width="33%">03 · Place</th></tr>
+<tr><td valign="top">Search for <code>OPA2192IDR</code>. Switch between A and B to check which unit carries the supply pins.</td><td valign="top">Check pin 1, pitch and model orientation. Pick a footprint from the project library in the bottom bar.</td><td valign="top">Open a schematic sheet and follow the steps below. Without a connected editor, export the libraries first.</td></tr>
+</table>
+
+<details>
+<summary><strong>Op amp pin layout</strong></summary>
+
+Unit A of an OPA4277UA: separate input, output and supply labels.
+
+<img src="docs/images/opa4277-ad.png" alt="OPA4277UA · AD" width="100%">
+</details>
 
 ## Finding and inspecting parts
 
@@ -95,6 +105,13 @@ Windows 10/11 x64. Run the installer as administrator. It includes the .NET runt
 <summary><strong>Keyboard shortcuts and design tools</strong></summary>
 
 Press `Ctrl+F` to search. Hold `Ctrl` and click a configurable menu command to change its shortcut and check for conflicts. The power calculator under **工具** estimates inductance and output capacitance for buck, boost and inverting buck-boost converters, with equations, ripple and ESR contributions.
+
+</details>
+
+<details>
+<summary><strong>Appearance and screen sizes</strong></summary>
+
+Choose Light, Dark, Jade, Sand, Ocean, Iris or the Windows setting in Settings → Appearance. Resize the result pane or dock the compact sidebar beside your editor.
 
 </details>
 

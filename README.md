@@ -1,15 +1,10 @@
-<h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="src/Lcsc2Ad.App/Assets/Crdito-dark.svg">
-    <img src="src/Lcsc2Ad.App/Assets/Crdito.svg" width="42" height="42" align="absmiddle" alt="">
-  </picture> CRDITO
-</h1>
 <p align="center">
-  <strong>嘉立创器件库 · Altium Designer / Cadence</strong><br>
-  查参数、量封装、预览 3D。选好器件后，直接放进原理图，或整批导出到自己的库。
+  <img src="docs/images/crdito-flow.svg" width="100%" alt="CRDITO · Component Workbench">
 </p>
+<h1 align="center">嘉立创器件，从选型到原理图</h1>
+<p align="center">在一张工作台上核对实物、符号、封装和 3D 模型。直接放进 Altium Designer 或 OrCAD Capture，也可以按 BOM 批量建库。</p>
 <p align="center">
-  <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.14/CRDITO-Setup-1.0.14-win-x64.exe"><strong>下载 Windows x64 版</strong></a>
+  <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.15/CRDITO-Setup-1.0.15-win-x64.exe"><strong>下载 Windows x64 版</strong></a>
   &nbsp;·&nbsp; <a href="docs/user-guide.md">使用指南</a>
   &nbsp;·&nbsp; <a href="https://github.com/AROLLCHEN/CRDITO/issues">问题反馈</a>
 </p>
@@ -21,6 +16,21 @@
     <img src="docs/images/crdito-light.png" width="100%" alt="STM32F030C8T6 的选料列表、封装尺寸和 AD 库导出入口">
   </picture>
 </p>
+
+### 挑一颗器件，试一遍完整流程
+
+<table>
+<tr><th width="33%">01 · 查找</th><th width="34%">02 · 核对</th><th width="33%">03 · 放置</th></tr>
+<tr><td valign="top">搜索 <code>OPA2192IDR</code>，切换 A、B 单元，确认电源脚属于哪个单元。</td><td valign="top">打开封装尺寸，核对 1 脚、焊盘间距和 3D 朝向。底栏可选择工程库已有封装。</td><td valign="top">打开原理图页，按下方说明放置。没有连接 CAD 时，可先导出库文件。</td></tr>
+</table>
+
+<details>
+<summary><strong>运放引脚布局示例</strong></summary>
+
+查看 OPA4277UA 四运放的 A 单元，比较输入、输出和电源脚的标注位置。
+
+<img src="docs/images/opa4277-ad.png" alt="OPA4277UA · AD" width="100%">
+</details>
 
 ## 选料与预览
 
@@ -95,6 +105,13 @@ Windows 10/11 x64，安装需管理员权限。安装包内含 .NET 运行时、
 <summary><strong>快捷键与工程工具</strong></summary>
 
 按 `Ctrl+F` 聚焦搜索框。按住 `Ctrl` 点击可配置的顶部菜单项，可以修改快捷键并检查冲突。打开「工具 → 开关电源计算器」，可按 Buck、Boost 或反相 Buck-Boost 拓扑估算电感和输出电容，并查看公式、纹波及 ESR 的影响。
+
+</details>
+
+<details>
+<summary><strong>主题与屏幕适配</strong></summary>
+
+在「设置 → 外观主题」中选择浅色、深色、青瓷、暖砂、深海、鸢尾或跟随系统。大屏可拉宽列表，小屏可进入轻量模式与 CAD 并排使用。
 
 </details>
 

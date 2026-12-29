@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 216" width="1080" height="216" role="img" aria-labelledby="title desc">
+  <title id="title">CRDITO · Component workbench</title>
+  <desc id="desc">An amplifier symbol, its eight-pad footprint and package connected by copper traces.</desc>
+  <defs>
+    <linearGradient id="board" x2="1" y2=".35"><stop stop-color="#07182d"/><stop offset="1" stop-color="#103c4e"/></linearGradient>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#65c8da" opacity=".23"/></pattern>
+    <path id="trace" d="M363 108H419L441 86H501M363 108H419L441 130H501M581 108H637L653 92H708M787 92H837L853 108H903"/>
+    <style>
+      .pulse{stroke-dasharray:20 150;animation:flow 3.6s linear infinite}
+      @keyframes flow{to{stroke-dashoffset:-170}}
+      @media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:0}}
+    </style>
+  </defs>
+  <rect width="1080" height="216" rx="18" fill="url(#board)"/>
+  <rect width="1080" height="216" rx="18" fill="url(#grid)"/>
+  <g transform="translate(44 56) scale(2.08)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 9 L21.7 6.7 Q20 5 17.3 5 H12 Q9.5 5 7.8 6.7 L5.7 8.8 Q4 10.5 4 13 V19 Q4 21.5 5.7 23.2 L7.8 25.3 Q9.5 27 12 27 H17.3 Q20 27 21.7 25.3 L24 23" stroke="#f4fbff" stroke-width="4"/>
+    <path d="M15 16 H28" stroke="#57e6d4" stroke-width="3.6"/>
+    <circle cx="15" cy="16" r="3.5" fill="#57e6d4"/>
+    <path d="M54 10 A7 7 0 1 0 54 22 M60 23 V9 H66 A4.2 4.2 0 0 1 66 17.4 H60 M66 17.4 L71 23 M77 9 H82 A7 7 0 0 1 82 23 H77 Z M95 9 V23 M101 9 H113 M107 9 V23 M132 16 A7 7 0 1 0 118 16 A7 7 0 1 0 132 16 Z" stroke="#f4fbff" stroke-width="2.65" stroke-linecap="square"/>
+  </g>
+  <text x="51" y="151" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" letter-spacing="3.6" fill="#9ac9dc">COMPONENT WORKBENCH</text>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#trace" stroke="#338b9c"/>
+    <use href="#trace" stroke="#93fff0" class="pulse"/>
+    <circle cx="363" cy="108" r="5" fill="#0b283f" stroke="#56dac9"/>
+    <path d="M501 63V153L581 108ZM513 86H525M513 130H525M519 124V136" stroke="#b7fff4"/>
+    <path d="M714 66H781V150H714ZM731 80H764V136H731Z" stroke="#8ac1da" stroke-width="1.8"/>
+    <circle cx="740" cy="89" r="3" fill="#ffc883"/>
+  </g>
+  <g fill="#ffc883"><rect x="700" y="68" width="24" height="10" rx="2"/><rect x="771" y="68" width="24" height="10" rx="2"/><rect x="700" y="87" width="24" height="10" rx="2"/><rect x="771" y="87" width="24" height="10" rx="2"/><rect x="700" y="106" width="24" height="10" rx="2"/><rect x="771" y="106" width="24" height="10" rx="2"/><rect x="700" y="125" width="24" height="10" rx="2"/><rect x="771" y="125" width="24" height="10" rx="2"/></g>
+  <g transform="translate(901 65)">
+    <path d="M0 30L72 0L124 22V53L52 84L0 61Z" fill="#0b1b32" stroke="#80bacd" stroke-width="2"/>
+    <path d="M0 30L72 0L124 22L52 53Z" fill="#28566f" stroke="#a1d3e2" stroke-width="2"/>
+    <path d="M52 53V83" stroke="#80bacd" stroke-width="2"/>
+    <ellipse cx="28" cy="30" rx="6" ry="3" fill="#57e6d4"/>
+    <path d="M8 45V62L-4 68M20 50V67L8 73M32 55V72L20 78M44 60V77L32 83" fill="none" stroke="#ffc883" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+</svg>

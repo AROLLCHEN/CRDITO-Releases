@@ -1,15 +1,10 @@
-<h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="src/Lcsc2Ad.App/Assets/Crdito-dark.svg">
-    <img src="src/Lcsc2Ad.App/Assets/Crdito.svg" width="42" height="42" align="absmiddle" alt="">
-  </picture> CRDITO
-</h1>
 <p align="center">
-  <strong>JLC / LCSC 部品ライブラリー · Altium / Cadence</strong><br>
-  仕様の検索から寸法測定、3D 確認まで。回路図への直接配置と BOM からの一括出力に対応。
+  <img src="docs/images/crdito-flow.svg" width="100%" alt="CRDITO · Component Workbench">
 </p>
+<h1 align="center">LCSC 部品の検索から回路図への配置まで</h1>
+<p align="center">実物写真、回路図、フットプリント、3D モデルを同時に確認。Altium Designer や OrCAD Capture への配置と BOM からの一括出力に対応します。</p>
 <p align="center">
-  <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.14/CRDITO-Setup-1.0.14-win-x64.exe"><strong>ダウンロード</strong></a>
+  <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.15/CRDITO-Setup-1.0.15-win-x64.exe"><strong>ダウンロード</strong></a>
   &nbsp;·&nbsp; <a href="docs/user-guide.md">ガイド (中)</a>
   &nbsp;·&nbsp; <a href="https://github.com/AROLLCHEN/CRDITO/issues">不具合報告</a>
 </p>
@@ -21,6 +16,21 @@
     <img src="docs/images/crdito-light.png" width="100%" alt="STM32F030C8T6 の候補一覧、フットプリント寸法と AD ライブラリー出力">
   </picture>
 </p>
+
+### デュアルオペアンプで試す
+
+<table>
+<tr><th width="33%">01 · 検索</th><th width="34%">02 · 確認</th><th width="33%">03 · 配置</th></tr>
+<tr><td valign="top"><code>OPA2192IDR</code> を検索し、A と B を切り替えて電源ピンのあるユニットを確認します。</td><td valign="top">1 番ピン、ピッチ、モデルの向きを確認します。画面下部でプロジェクトの既存フットプリントも選択できます。</td><td valign="top">回路図を開き、下記の手順で配置します。CAD が未接続の場合はライブラリーを出力できます。</td></tr>
+</table>
+
+<details>
+<summary><strong>オペアンプのピン配置</strong></summary>
+
+OPA4277UA のユニット A。入力、出力、電源ピンの表示位置を確認できます。
+
+<img src="docs/images/opa4277-ad.png" alt="OPA4277UA · AD" width="100%">
+</details>
 
 ## 部品の検索とプレビュー
 
@@ -95,6 +105,13 @@ Windows 10/11 x64 対応。インストーラーは管理者権限で実行し�
 <summary><strong>ショートカットと設計ツール</strong></summary>
 
 `Ctrl+F` で検索欄に移動します。`Ctrl` を押しながら割り当て可能なメニュー項目をクリックすると、ショートカットを編集し、競合を確認できます。「工具 → 开关电源计算器」では、降圧、昇圧、反転昇降圧回路についてインダクタンスと出力容量の目安を計算し、式やリップル、ESR の影響を確認できます。
+
+</details>
+
+<details>
+<summary><strong>テーマと画面サイズ</strong></summary>
+
+設定の外観メニューでライト、ダーク、青磁、砂色、深海、アイリス、システム連動を選択できます。小さい画面では軽量モードを CAD と並べられます。
 
 </details>
 
