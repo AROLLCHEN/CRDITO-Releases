@@ -20,7 +20,10 @@ This notice does not change, replace, or restrict those terms.
 | Microsoft.Data.Sqlite.Core | 10.0.10 | MIT | https://github.com/dotnet/efcore |
 | SQLitePCLRaw | 3.0.3 | Apache-2.0 | https://github.com/ericsink/SQLitePCL.raw |
 | SQLite (via SourceGear.sqlite3) | 3.50.4.5 | Public Domain | https://sqlite.org/copyright.html |
-| NPNP | bundled executable | Apache-2.0 | `external/npnp/LICENSE-APACHE` |
+| NPNP | npnp.exe | Apache-2.0 | `external/npnp/LICENSE-APACHE` |
+| [npnp by Ref42](https://github.com/ref42/npnp) | 3.1.0 modified, crdito-pcb.exe | npnp Non-Commercial Share-Alike License v1.0 | licenses/npnp310.txt |
+
+The modified 3.1.0 backend is for non-commercial use only unless Ref42 gives prior written permission. Its source and license are available at https://github.com/AROLLCHEN/CRDITO/tree/v1.0.14/external/npnp310 and the legacy dependency is in external/npnp. Changes include combined AD export, pad handling, model alignment, STEP logo processing and English metadata commands.
 
 The packaged `OriginalCircuit.Altium` dependency is based on the upstream
 AltiumSharp repository. Its Apache-2.0 license is preserved at

@@ -5,8 +5,8 @@
     <img src="src/Lcsc2Ad.App/Assets/Crdito.svg" width="104" height="104" alt="CRDITO Logo">
   </picture>
   <h1>CRDITO</h1>
-  <p><strong>A component-library bridge between JLC / LCSC and Altium Designer</strong></p>
-  <p>Search, validate, preview, export, and place components directly into Altium Designer.</p>
+  <p><strong>JLC / LCSC parts for Altium Designer and Cadence</strong></p>
+  <p>Find parts by specifications, check the symbol, footprint and 3D model, then place or export them.</p>
   <p>
     <a href="README.md">简体中文</a> · English · <a href="README.ja.md">日本語</a>
   </p>
@@ -14,116 +14,47 @@
     <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/latest"><img src="https://img.shields.io/github/v/release/AROLLCHEN/CRDITO-Releases?display_name=tag&style=flat-square&color=0969da" alt="Latest release"></a>
     <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases"><img src="https://img.shields.io/github/downloads/AROLLCHEN/CRDITO-Releases/total?style=flat-square&color=1f883d" alt="Downloads"></a>
     <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4?style=flat-square" alt="Windows 10/11">
-    <img src="https://img.shields.io/badge/Altium-22%20%7C%2026-a35c00?style=flat-square" alt="Altium Designer 22/26">
+    <img src="https://img.shields.io/badge/EDA-Altium%20%7C%20Cadence-a35c00?style=flat-square" alt="Altium Designer / Cadence">
     <img src="https://img.shields.io/badge/license-Proprietary-555?style=flat-square" alt="Proprietary license">
   </p>
   <p>
-    <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.10/CRDITO-Setup-1.0.10-win-x64.exe"><strong>Download CRDITO 1.0.10</strong></a>
+    <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.14/CRDITO-Setup-1.0.14-win-x64.exe"><strong>Download CRDITO 1.0.14</strong></a>
     ·
     <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/latest">Release notes</a>
   </p>
 </div>
 
----
-
-CRDITO is a Windows desktop tool for electronics design workflows. It converts JLC / LCSC component data into validated Altium Designer schematic and PCB libraries, with previews for symbols, footprints, and STEP 3D models.
-
-## Preview
-
-<p align="center">
-  <img src="docs/images/online-3d-preview-gpu.png" width="92%" alt="CRDITO 3D model preview">
-</p>
-
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <img src="docs/images/online-component-details.png" alt="CRDITO component details"><br>
-      <sub>Component information and copyable parameters</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="docs/images/online-footprint-preview.png" alt="CRDITO PCB footprint preview"><br>
-      <sub>PCB footprint with final pad geometry</sub>
-    </td>
-  </tr>
-</table>
-
-## Practical guides
-
-### 1. Search and validate a component
-
-1. Select a data source at the top. Choose **JLC EDA online model** for online components.
-2. Enter an LCSC part number, MPN, manufacturer, keyword, or package. Enable the stock and EDA-model filters when needed.
-3. Choose one result from the left panel. CRDITO shows loading and validation states and enables export or placement only after both finish.
-4. Confirm the MPN, package, description, and datasheet in the header. Do not export a component with a validation error; refresh or select the correct result first.
-
-### 2. Inspect symbols, footprints, and 3D models
-
-- Use the **Schematic**, **PCB footprint**, **3D model**, and **Parameters** tabs, or choose **View → Quad view** to compare them together.
-- Use the mouse wheel to zoom and left-drag to pan schematic and footprint previews. Drag the 3D model to rotate it, use the wheel to zoom, and select isometric, top, bottom, front, back, left, or right camera presets.
-- Choose **View → Show footprint dimensions** for overall dimensions. Choose **Tools → Measure length**, then click two points. Edge, vertex, center, horizontal, and vertical snapping are available; press `Esc` to leave measurement mode.
-- In compact mode, the component header shows a **Datasheet** entry between the component details and validation state. It appears only for valid links and opens the document with the default browser.
-
-### 3. Export Altium libraries
-
-1. Under **Settings → Default schematic export fields**, choose the designator, comment, pin names, and pin numbers to display.
-2. Select a component, choose **Export AD libraries**, and select an output directory.
-3. Wait for binary readback and pin-to-pad mapping validation. A successful export contains `.SchLib`, `.PcbLib`, STEP, and `.validation.json` files.
-
-### 4. Place directly in Altium Designer
-
-1. Open the target project and schematic document in AD and keep the schematic canvas editable.
-2. Choose **Place in AD** in CRDITO. Only one pending placement task is retained at a time.
-3. Switch to AD and double-click inside the schematic canvas to begin placement. The component attaches to the pointer and uses the unified SchLib/PcbLib stored with the project.
-4. To repeat the same component, enable **Continuous placement of the same component** under **Settings**. Each confirmed placement creates the next pending component; press `Esc` to stop.
-5. Under **Settings → When Esc is pressed**, choose whether Esc deletes the current component or only ends placement.
-
-> Tip: hold `Ctrl` and click a configurable top-menu action to assign a shortcut. CRDITO checks for conflicts before saving. **Always on top** and **Enter compact mode when pinned** keep selection and repeated placement in a compact workspace.
-
-## Highlights
-
-| Capability | Details |
-| --- | --- |
-| Component search | Search by LCSC part number, MPN, keyword, or package with incremental loading and local caching |
-| Consistent preview | Render symbols, PCB footprints, and 3D models with the same conversion rules used for export |
-| Native library export | Generate `.SchLib`, `.PcbLib`, STEP, and machine-readable validation reports without launching AD |
-| Direct placement | Create a placement task in CRDITO and place it on the active AD schematic with a linked unified footprint library |
-| Continuous placement | Optionally create the next placement of the same component after each confirmation; press `Esc` to stop |
-| Strict validation | Check pins, pads, slots, custom pads, multi-unit symbols, model mapping, and binary library readback |
-| Responsive inspection | Four-view layout, smooth zoom, measurement tools, camera presets, and cached meshes for large STEP files |
-
 ## Quick start
 
-1. Download and install the latest build from [Releases](https://github.com/AROLLCHEN/CRDITO-Releases/releases/latest).
-2. Search for a component and inspect its schematic, PCB footprint, and 3D views.
-3. Export standalone libraries, or choose **Place in AD** to start the Altium Designer placement workflow.
+1. Download the **Windows x64 installer** above. It includes the .NET runtime and conversion tools for Windows 10/11. Run as administrator and choose the installation folder.
+2. Select **AD** or **Cadence**. Search by LCSC ID (try `C110074`) or part number, or use the filter without a keyword to narrow results by category, parameters, stock and price.
+3. Compare the product photo, schematic, footprint and 3D model. Switch between units, measure pad spacing or right-click a result to queue it for export.
 
-The installer targets Windows 10/11 x64 and bundles .NET, NPNP, OCC, the VC++ runtime, and the AD placement extension. You can choose the installation directory; administrator privileges are required. Altium Designer and its commercial license are not included.
+| Target | Placement | Export |
+| --- | --- | --- |
+| Altium Designer | Open a SchDoc, select “放置到 AD” and double-click the canvas to start. In compact mode, double-click the part, move onto the canvas and click to place it. | Create or merge `.SchLib` and `.PcbLib` libraries without running AD. |
+| OrCAD Capture / Allegro | Open an editable schematic page and select “放置到 Capture”. Place one unit to pick up the next. Press `Esc` to stop. | Export Capture XML and Allegro SKILL, or use local tools to save `.olb`, `.dra`, `.psm`, `.pad` and STEP separately. |
 
-> Search, preview, and standalone export work without Altium Designer. Direct placement and PCB updates require a compatible Altium Designer installation.
+> **Capture users upgrading to 1.0.14:** Start Capture, switch CRDITO to Cadence and choose **库管理 → 注册 Capture 放置脚本** (under **…** in compact mode). Save your design and restart Capture. Installing CRDITO alone does not reload a running session’s script.
 
-## Output
+The installer attempts to register the AD extension. Restart AD if it was running. Interactive placement and native Cadence compilation require the corresponding EDA tools and licenses, sold separately.
 
-```text
-Component data
-├── Altium schematic library (.SchLib)
-├── Altium PCB library (.PcbLib)
-├── STEP 3D model (.step)
-└── Validation report (.validation.json)
-```
+## What's new in 1.0.14
 
-Before publishing a library, CRDITO independently reads the generated binary files back. Export is blocked when pins are missing, identifiers are duplicated, pin-to-pad mappings disagree, or geometry validation fails.
+- **Multi-unit placement:** A late mouse release from the previous unit no longer cancels the next. Amplifier symbols leave room for power pins, signal labels and section letters.
+- **Shared footprint geometry:** Cadence defaults to the same EasyEDA Pro pad and silkscreen data as AD. IPC-7352 remains an option for recalculated lands.
+- **Local libraries:** Reference existing files, link multiple footprint directories to one OLB, and inspect pins, parameters and matching patterns.
+- **Batch export:** Paste a BOM, add common parts, review export history and choose optional files according to the export mode.
 
-## More information
+<p align="center">
+  <img src="docs/images/opa2192-library-check.png" width="730" alt="OPA2192 Capture sections and matching AD and Allegro land patterns"><br>
+  <sub>OPA2192IDR redrawn from OLB, PcbLib and DRA readback, not an editor screenshot. Verify the native libraries against the datasheet before fabrication.</sub>
+</p>
 
-- [Versions and release notes](https://github.com/AROLLCHEN/CRDITO-Releases/releases)
-- [Issue tracker](https://github.com/AROLLCHEN/CRDITO-Releases/issues)
-- [Software license](LICENSE)
-- [Third-party notices](docs/THIRD-PARTY-NOTICES.md)
+[User guide (Chinese)](docs/user-guide.md) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/AROLLCHEN/CRDITO/issues)
 
-## Data, trademarks, and license
+## Data and licensing
 
-Online component data is fetched only in response to explicit user searches. CRDITO does not perform unattended bulk crawling or bypass login and CAPTCHA controls. Users must comply with the terms of JLC, LCSC, EasyEDA, Altium Designer, and the relevant content owners.
+Part data is retrieved on demand. Follow the terms of the data providers and rights holders. CRDITO is an independent interoperability tool, not sponsored or endorsed by the vendors named above.
 
-CRDITO is an independent interoperability tool and is not affiliated with, sponsored by, or endorsed by those companies. CRDITO is proprietary software. Copyright © 2026 AROLLCHEN. See [LICENSE](LICENSE) for the complete terms. The source repository remains private; official installers and update metadata are distributed only through the public [CRDITO-Releases](https://github.com/AROLLCHEN/CRDITO-Releases) repository.
-
-<p align="right"><a href="#crdito">Back to top</a></p>
+© 2026 AROLLCHEN · [License](LICENSE) · [Third-party notices](docs/THIRD-PARTY-NOTICES.md). The modified npnp 3.1.0 backend is subject to its non-commercial license.
