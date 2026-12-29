@@ -1,60 +1,106 @@
-<div align="center">
+<h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="src/Lcsc2Ad.App/Assets/Crdito-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="src/Lcsc2Ad.App/Assets/Crdito.svg">
-    <img src="src/Lcsc2Ad.App/Assets/Crdito.svg" width="104" height="104" alt="CRDITO Logo">
-  </picture>
-  <h1>CRDITO</h1>
-  <p><strong>JLC / LCSC parts for Altium Designer and Cadence</strong></p>
-  <p>Find parts by specifications, check the symbol, footprint and 3D model, then place or export them.</p>
-  <p>
-    <a href="README.md">简体中文</a> · English · <a href="README.ja.md">日本語</a>
-  </p>
-  <p>
-    <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/latest"><img src="https://img.shields.io/github/v/release/AROLLCHEN/CRDITO-Releases?display_name=tag&style=flat-square&color=0969da" alt="Latest release"></a>
-    <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases"><img src="https://img.shields.io/github/downloads/AROLLCHEN/CRDITO-Releases/total?style=flat-square&color=1f883d" alt="Downloads"></a>
-    <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4?style=flat-square" alt="Windows 10/11">
-    <img src="https://img.shields.io/badge/EDA-Altium%20%7C%20Cadence-a35c00?style=flat-square" alt="Altium Designer / Cadence">
-    <img src="https://img.shields.io/badge/license-Proprietary-555?style=flat-square" alt="Proprietary license">
-  </p>
-  <p>
-    <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.14/CRDITO-Setup-1.0.14-win-x64.exe"><strong>Download CRDITO 1.0.14</strong></a>
-    ·
-    <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/latest">Release notes</a>
-  </p>
-</div>
-
-## Quick start
-
-1. Download the **Windows x64 installer** above. It includes the .NET runtime and conversion tools for Windows 10/11. Run as administrator and choose the installation folder.
-2. Select **AD** or **Cadence**. Search by LCSC ID (try `C110074`) or part number, or use the filter without a keyword to narrow results by category, parameters, stock and price.
-3. Compare the product photo, schematic, footprint and 3D model. Switch between units, measure pad spacing or right-click a result to queue it for export.
-
-| Target | Placement | Export |
-| --- | --- | --- |
-| Altium Designer | Open a SchDoc, select “放置到 AD” and double-click the canvas to start. In compact mode, double-click the part, move onto the canvas and click to place it. | Create or merge `.SchLib` and `.PcbLib` libraries without running AD. |
-| OrCAD Capture / Allegro | Open an editable schematic page and select “放置到 Capture”. Place one unit to pick up the next. Press `Esc` to stop. | Export Capture XML and Allegro SKILL, or use local tools to save `.olb`, `.dra`, `.psm`, `.pad` and STEP separately. |
-
-> **Capture users upgrading to 1.0.14:** Start Capture, switch CRDITO to Cadence and choose **库管理 → 注册 Capture 放置脚本** (under **…** in compact mode). Save your design and restart Capture. Installing CRDITO alone does not reload a running session’s script.
-
-The installer attempts to register the AD extension. Restart AD if it was running. Interactive placement and native Cadence compilation require the corresponding EDA tools and licenses, sold separately.
-
-## What's new in 1.0.14
-
-- **Multi-unit placement:** A late mouse release from the previous unit no longer cancels the next. Amplifier symbols leave room for power pins, signal labels and section letters.
-- **Shared footprint geometry:** Cadence defaults to the same EasyEDA Pro pad and silkscreen data as AD. IPC-7352 remains an option for recalculated lands.
-- **Local libraries:** Reference existing files, link multiple footprint directories to one OLB, and inspect pins, parameters and matching patterns.
-- **Batch export:** Paste a BOM, add common parts, review export history and choose optional files according to the export mode.
+    <img src="src/Lcsc2Ad.App/Assets/Crdito.svg" width="42" height="42" align="absmiddle" alt="">
+  </picture> CRDITO
+</h1>
+<p align="center">
+  <strong>JLC / LCSC parts for Altium and Cadence</strong><br>
+  Inspect footprints and 3D models, place parts or build a library from a BOM.
+</p>
+<p align="center">
+  <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.14/CRDITO-Setup-1.0.14-win-x64.exe"><strong>Download x64</strong></a>
+  &nbsp;·&nbsp; <a href="docs/user-guide.md">Guide (中文)</a>
+  &nbsp;·&nbsp; <a href="https://github.com/AROLLCHEN/CRDITO/issues">Issues</a>
+</p>
+<p align="center"><sub><a href="README.md">简体中文</a> &nbsp; · &nbsp; <strong>English</strong> &nbsp; · &nbsp; <a href="README.ja.md">日本語</a></sub></p>
 
 <p align="center">
-  <img src="docs/images/opa2192-library-check.png" width="730" alt="OPA2192 Capture sections and matching AD and Allegro land patterns"><br>
-  <sub>OPA2192IDR redrawn from OLB, PcbLib and DRA readback, not an editor screenshot. Verify the native libraries against the datasheet before fabrication.</sub>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/crdito-dark.png">
+    <img src="docs/images/crdito-light.png" width="100%" alt="STM32F030C8T6 results, footprint dimensions and AD library export">
+  </picture>
 </p>
 
-[User guide (Chinese)](docs/user-guide.md) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/AROLLCHEN/CRDITO/issues)
+## Finding and inspecting parts
 
-## Data and licensing
+**Know the part number?** Search by LCSC ID, manufacturer part number or keyword. Try `C23922` to see the STM32F030C8T6 package, stock and price breaks. Select **数据手册** to open the datasheet.
 
-Part data is retrieved on demand. Follow the terms of the data providers and rights holders. CRDITO is an independent interoperability tool, not sponsored or endorsed by the vendors named above.
+**Starting with a specification?** Leave search blank and open **筛选**. Select chip resistors, choose 0603 and set the resistance range to 1–10 kΩ. Combine filters for brand, stock, price and datasheet availability. Filters also work on your local library and favorites.
 
-© 2026 AROLLCHEN · [License](LICENSE) · [Third-party notices](docs/THIRD-PARTY-NOTICES.md). The modified npnp 3.1.0 backend is subject to its non-commercial license.
+- **Schematic:** Switch between units such as `U?A` and `U?B`. Automatic display favors nominal values for passives and functional pin names for ICs.
+- **Footprint:** Select **尺寸 (mm)** for overall dimensions. Use **工具 → 测量封装长度** to measure pad spacing. Snap to centers, corners and edges, then press `Esc` to exit.
+- **Four views:** Compare the product photo, schematic, footprint and 3D model. Rotate the model or switch to the top or bottom view to inspect pin 1 and lead orientation.
+
+## Placing parts
+
+### Altium Designer
+
+Open a project `.SchDoc`. Check the symbol and footprint names in the bottom bar. The footprint list is limited to the selected library. Use the project library or choose another `.PcbLib`.
+
+- **Standard mode:** Choose **放置到 AD** and double-click the schematic canvas to start positioning. Click to place.
+- **Compact mode:** Switch via **视图**, double-click the part, move onto the AD canvas and click once the part follows the pointer. For repeated copies of the same part, enable **连续放置同一器件**. Press `Esc` to stop.
+
+### OrCAD Capture and Allegro
+
+To register or replace the placement script, start Capture and select Cadence in CRDITO. Choose **库管理 → 注册 Capture 放置脚本** (under **…** in compact mode). Save your design, restart Capture and open an editable schematic page.
+
+For the dual op amp `OPA2192IDR`, preview A and select **放置到 Capture**. Click to place A and pick up B automatically. To place only B, start from its preview. Press `Esc` to stop early.
+
+<p align="center">
+  <img src="docs/images/opa2192-library-check.png" width="560" alt="OPA2192 Capture sections and two PCB footprints"><br>
+  <sub>OPA2192IDR · Capture units A and B above the AD and Allegro footprints. Redrawn from OLB, PcbLib and DRA readback.</sub>
+</p>
+
+## Building libraries from a BOM
+
+Right-click a result to queue it across searches. To import a spreadsheet selection, copy a range including the **LCSC Part #** or **立创编号** header and choose **批量导出 → 粘贴 BOM**. Duplicate IDs are consolidated and rows explicitly marked DNP are skipped.
+
+<table>
+  <tr>
+    <td width="37%" align="center"><img src="docs/images/compact-capture.png" alt="Compact mode · Capture placement"></td>
+    <td width="63%" align="center"><img src="docs/images/batch-export.png" alt="Batch export · AD libraries and optional files"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Compact mode · Capture placement</sub></td>
+    <td align="center"><sub>Batch export · AD libraries and optional files</sub></td>
+  </tr>
+</table>
+
+| Output | Options |
+| --- | --- |
+| AD | Create standalone `.SchLib` and `.PcbLib` files, merge into a shared library or append to a specific pair of files. |
+| Capture | Create an `.olb` or merge into an existing one. Close the destination first. CRDITO backs it up and does not overwrite symbols with the same name. |
+| Allegro | Enable local compilation and select separate folders for `.dra`, `.pad` and optional `.psm` files. Without Cadence, export Capture XML and Allegro SKILL source. |
+| Extras | Save STEP separately. AD export also offers raw symbol and footprint JSON and datasheet PDFs where direct links exist. |
+
+Cadence defaults to the same EasyEDA Pro pad and silkscreen geometry as AD. Choose **IPC-7352** to calculate standardized lands instead. Verify pads, slots, polarity and model orientation against the datasheet before fabrication.
+
+## Working with existing libraries
+
+Use **库管理 → 添加本地库文件** to reference a library. Symbol files open in the schematic view; footprint files show pads and silkscreen. Removing a reference leaves the original file intact.
+
+- Link multiple footprint folders to one OLB. Resolve duplicate names by selecting the full path for that part's preview, without rewriting the source library.
+- Reuse complete parts from the local cache. Organize favorites by project or pick resistors, capacitors, diodes and connectors from the basic parts list.
+- Search export history by part ID, folder or filename. Open the output folder or return selected parts to the export queue.
+
+<details>
+<summary><strong>Installation and requirements</strong></summary>
+
+Windows 10/11 x64. Run the installer as administrator. It includes the .NET runtime, conversion tools and AD extension. Restart AD if it was open during installation. Interactive placement and native Cadence builds require your own EDA software and licenses.
+
+</details>
+
+<details>
+<summary><strong>Keyboard shortcuts and design tools</strong></summary>
+
+Press `Ctrl+F` to search. Hold `Ctrl` and click a configurable menu command to change its shortcut and check for conflicts. The power calculator under **工具** estimates inductance and output capacitance for buck, boost and inverting buck-boost converters, with equations, ripple and ESR contributions.
+
+</details>
+
+---
+
+<p align="center">
+  <a href="CHANGELOG.md">Changelog</a> · <a href="LICENSE">License</a> · <a href="docs/THIRD-PARTY-NOTICES.md">Third-party notices</a><br>
+  <sub>© 2026 AROLLCHEN · CRDITO is independent of the named vendors. Observe data provider terms and the non-commercial license for the modified npnp 3.1.0 backend.</sub>
+</p>

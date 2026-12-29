@@ -1,60 +1,106 @@
-<div align="center">
+<h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="src/Lcsc2Ad.App/Assets/Crdito-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="src/Lcsc2Ad.App/Assets/Crdito.svg">
-    <img src="src/Lcsc2Ad.App/Assets/Crdito.svg" width="104" height="104" alt="CRDITO Logo">
-  </picture>
-  <h1>CRDITO</h1>
-  <p><strong>Altium Designer と Cadence 向けの JLC / LCSC 部品ライブラリーツール</strong></p>
-  <p>仕様から部品を探し、シンボル・フットプリント・3D モデルを確認して、配置または一括出力できます。</p>
-  <p>
-    <a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · 日本語
-  </p>
-  <p>
-    <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/latest"><img src="https://img.shields.io/github/v/release/AROLLCHEN/CRDITO-Releases?display_name=tag&style=flat-square&color=0969da" alt="最新リリース"></a>
-    <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases"><img src="https://img.shields.io/github/downloads/AROLLCHEN/CRDITO-Releases/total?style=flat-square&color=1f883d" alt="ダウンロード数"></a>
-    <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4?style=flat-square" alt="Windows 10/11">
-    <img src="https://img.shields.io/badge/EDA-Altium%20%7C%20Cadence-a35c00?style=flat-square" alt="Altium Designer / Cadence">
-    <img src="https://img.shields.io/badge/license-Proprietary-555?style=flat-square" alt="プロプライエタリライセンス">
-  </p>
-  <p>
-    <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.14/CRDITO-Setup-1.0.14-win-x64.exe"><strong>CRDITO 1.0.14 をダウンロード</strong></a>
-    ·
-    <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/latest">リリースノート</a>
-  </p>
-</div>
-
-## はじめに
-
-1. 上の **Windows x64 インストーラー** をダウンロードします。Windows 10/11 用の .NET ランタイムと変換ツールを同梱しています。管理者権限で実行し、保存先を選びます。
-2. 上部で **AD** または **Cadence** を選択します。LCSC 番号（例：`C110074`）や型番で検索できます。検索欄が空でも、品種、仕様、在庫、価格で絞り込めます。
-3. 部品写真、回路図、フットプリント、3D モデルを並べて確認します。ユニットの切り替えやパッド間隔の測定ができ、検索結果を右クリックすると一括出力リストに追加できます。
-
-| 対象 | 配置 | 出力 |
-| --- | --- | --- |
-| Altium Designer | SchDoc を開き、「放置到 AD」を選んでキャンバスをダブルクリックします。軽量モードでは部品をダブルクリックし、キャンバス上でクリックして配置します。 | AD を起動せずに `.SchLib` と `.PcbLib` を作成・統合できます。 |
-| OrCAD Capture / Allegro | 回路図ページを開き、「放置到 Capture」を選びます。配置すると次のユニットに進み、`Esc` で終了します。 | Capture XML と Allegro SKILL を出力できます。ローカルツールがあれば `.olb`、`.dra`、`.psm`、`.pad`、STEP を個別に保存できます。 |
-
-> **1.0.14 に更新後、Capture を使う場合：** Capture を起動し、CRDITO の Cadence モードで **库管理→ 注册 Capture 放置脚本** を選びます。軽量モードでは **…** 内にあります。設計を保存して Capture を再起動してください。インストールだけでは起動中のスクリプトは切り替わりません。
-
-インストーラーは AD 拡張機能の登録を試みます。起動中の AD は再起動してください。直接配置と Cadence のネイティブ変換には、別途対応ソフトとライセンスが必要です。
-
-## 1.0.14 の変更点
-
-- **複数ユニットの配置**：前のユニットでのマウス操作が次の配置を中断する問題を修正。オペアンプの電源・信号名とユニット記号の間隔も調整しました。
-- **共通のフットプリント**：Cadence でも既定で AD と同じ EasyEDA Pro のパッドとシルクを使用します。IPC-7352 による再計算も選べます。
-- **ローカルライブラリー**：既存ファイルを参照し、1 つの OLB に複数のフットプリントフォルダーを関連付けて、ピンや仕様を確認できます。
-- **一括出力**：BOM の貼り付け、基本部品の追加、出力履歴の確認に対応しました。
+    <img src="src/Lcsc2Ad.App/Assets/Crdito.svg" width="42" height="42" align="absmiddle" alt="">
+  </picture> CRDITO
+</h1>
+<p align="center">
+  <strong>JLC / LCSC 部品ライブラリー · Altium / Cadence</strong><br>
+  仕様の検索から寸法測定、3D 確認まで。回路図への直接配置と BOM からの一括出力に対応。
+</p>
+<p align="center">
+  <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.14/CRDITO-Setup-1.0.14-win-x64.exe"><strong>ダウンロード</strong></a>
+  &nbsp;·&nbsp; <a href="docs/user-guide.md">ガイド (中)</a>
+  &nbsp;·&nbsp; <a href="https://github.com/AROLLCHEN/CRDITO/issues">不具合報告</a>
+</p>
+<p align="center"><sub><a href="README.md">简体中文</a> &nbsp; · &nbsp; <a href="README.en.md">English</a> &nbsp; · &nbsp; <strong>日本語</strong></sub></p>
 
 <p align="center">
-  <img src="docs/images/opa2192-library-check.png" width="730" alt="OPA2192 の Capture シンボルと AD・Allegro のフットプリント"><br>
-  <sub>OPA2192IDR の OLB、PcbLib、DRA を読み戻した再描画図です。製造前にはデータシートと実際のライブラリーを照合してください。</sub>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/crdito-dark.png">
+    <img src="docs/images/crdito-light.png" width="100%" alt="STM32F030C8T6 の候補一覧、フットプリント寸法と AD ライブラリー出力">
+  </picture>
 </p>
 
-[操作ガイド（中国語）](docs/user-guide.md) · [変更履歴](CHANGELOG.md) · [問題を報告](https://github.com/AROLLCHEN/CRDITO/issues)
+## 部品の検索とプレビュー
 
-## データとライセンス
+**型番が分かる場合**は、LCSC 番号、メーカー型番、キーワードで検索します。例えば `C23922` で STM32F030C8T6 のパッケージ、在庫、数量別単価を確認し、「数据手册」からデータシートを開けます。
 
-部品データは必要に応じて取得します。提供元と権利者の利用規約を遵守してください。CRDITO は独立した相互運用ツールであり、各社の提供・推奨を受けたものではありません。
+**仕様から探す場合**は、検索欄を空にしたまま「筛选」を開きます。チップ抵抗を選び、サイズを 0603、抵抗値を 1～10 kΩ に設定します。ブランド、在庫、価格、データシートの有無で絞り込めます。ローカルライブラリーやお気に入りでも使えます。
 
-© 2026 AROLLCHEN · [ライセンス](LICENSE) · [第三者ライセンス](docs/THIRD-PARTY-NOTICES.md)。同梱する改変版 npnp 3.1.0 には非商用ライセンスが適用されます。
+- **回路図**：`U?A`、`U?B` などのユニットを切り替えます。自動表示では受動部品は公称値、IC はピンの機能名を優先します。
+- **フットプリント**：「尺寸 (mm)」で外形寸法を表示します。「工具 → 测量封装长度」では中心、頂点、辺にスナップしてパッド間隔を測定できます。`Esc` で終了します。
+- **4 分割表示**：製品写真、回路図、フットプリント、3D モデルを比較できます。モデルを回転させたり、上面・下面に切り替えたりして、1 番ピンの位置やリードの向きを確認します。
+
+## 回路図への配置
+
+### Altium Designer
+
+プロジェクトの `.SchDoc` を開き、CRDITO の下部でシンボル名とフットプリント名を確認します。候補は選択中のライブラリーに限定されます。プロジェクトのライブラリーのほか、任意の `.PcbLib` を指定できます。
+
+- **標準モード**：「放置到 AD」を選び、回路図のキャンバスをダブルクリックして位置決めを開始し、クリックして配置します。
+- **軽量モード**：「视图」から切り替え、部品をダブルクリックします。AD のキャンバスに移動し、部品がカーソルに追従したらクリックします。「连续放置同一器件」で同じ部品を繰り返し配置でき、`Esc` で終了します。
+
+### OrCAD Capture / Allegro
+
+初回またはスクリプトの入れ替え時は Capture を起動します。CRDITO の Cadence モードで **库管理 → 注册 Capture 放置脚本** を選びます。軽量モードでは右上の「…」にあります。設計を保存して Capture を再起動し、編集可能な回路図を開いてください。
+
+デュアルオペアンプ `OPA2192IDR` を例に、プレビューで A を選び、「放置到 Capture」を押します。A を配置すると自動的に B へ移ります。B だけを使う場合は先に B を選択します。`Esc` で途中終了できます。
+
+<p align="center">
+  <img src="docs/images/opa2192-library-check.png" width="560" alt="OPA2192 の 2 つのユニットとフットプリント"><br>
+  <sub>OPA2192IDR · 上段は Capture のユニット A と B、下段は AD と Allegro のフットプリント。ライブラリーの読み戻し結果から再描画。</sub>
+</p>
+
+## BOM からの一括出力
+
+検索結果を右クリックすると、別の検索に移っても部品を出力リストに残せます。Excel では **LCSC Part #** または **立创编号** の列見出しを含む範囲をコピーし、「批量导出 → 粘贴 BOM」を選びます。同じ番号はまとめられ、DNP と明記された行は除外されます。
+
+<table>
+  <tr>
+    <td width="37%" align="center"><img src="docs/images/compact-capture.png" alt="軽量モード · Capture への配置"></td>
+    <td width="63%" align="center"><img src="docs/images/batch-export.png" alt="一括出力 · AD ライブラリーと関連ファイル"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>軽量モード · Capture への配置</sub></td>
+    <td align="center"><sub>一括出力 · AD ライブラリーと関連ファイル</sub></td>
+  </tr>
+</table>
+
+| 出力先 | オプション |
+| --- | --- |
+| AD | `.SchLib` と `.PcbLib` を個別に作成するか、共通ライブラリーに統合、または指定した既存のペアに追加します。 |
+| Capture | `.olb` を新規作成、または既存のライブラリーに統合します。統合前に対象を閉じてください。自動でバックアップされ、同名シンボルは上書きされません。 |
+| Allegro | ローカルでコンパイルし、`.dra`、`.pad`、必要に応じて `.psm` の保存先を分けられます。Cadence がなくても Capture XML と Allegro SKILL を出力できます。 |
+| 関連資料 | STEP を個別に保存できます。AD 出力ではシンボルとフットプリントの元 JSON、直接リンクのある仕様書 PDF も選べます。 |
+
+Cadence でも既定で AD と同じ EasyEDA Pro のパッドとシルク形状を使います。規格に沿って再計算するには **IPC-7352** を選びます。製造前にはパッド、長穴、極性、モデルの向きをデータシートと照合してください。
+
+## 既存ライブラリーの管理
+
+「库管理 → 添加本地库文件」で既存ファイルを参照します。シンボルライブラリーでは回路図、フットプリントライブラリーではパッドとシルクを表示します。参照を解除しても元ファイルは削除されません。
+
+- 1 つの OLB に複数のフットプリントフォルダーを関連付けられます。同名の候補がある場合は部品ごとにフルパスでプレビュー対象を指定できます。元のライブラリーは変更されません。
+- 取得済みの部品はローカルキャッシュから再利用できます。プロジェクトごとにお気に入りを分類したり、基本部品から抵抗、コンデンサー、ダイオード、コネクターなどを選んだりできます。
+- 出力履歴は番号、フォルダー、ファイル名で検索できます。保存先を開いたり、部品を再び出力リストに追加したりできます。
+
+<details>
+<summary><strong>インストールと動作環境</strong></summary>
+
+Windows 10/11 x64 対応。インストーラーは管理者権限で実行してください。.NET ランタイム、変換ツール、AD 拡張機能を同梱しています。AD が起動していた場合は再起動します。直接配置と Cadence のネイティブ変換には、別途対応ソフトとライセンスが必要です。
+
+</details>
+
+<details>
+<summary><strong>ショートカットと設計ツール</strong></summary>
+
+`Ctrl+F` で検索欄に移動します。`Ctrl` を押しながら割り当て可能なメニュー項目をクリックすると、ショートカットを編集し、競合を確認できます。「工具 → 开关电源计算器」では、降圧、昇圧、反転昇降圧回路についてインダクタンスと出力容量の目安を計算し、式やリップル、ESR の影響を確認できます。
+
+</details>
+
+---
+
+<p align="center">
+  <a href="CHANGELOG.md">変更履歴</a> · <a href="LICENSE">ライセンス</a> · <a href="docs/THIRD-PARTY-NOTICES.md">第三者ライセンス</a><br>
+  <sub>© 2026 AROLLCHEN · CRDITO は各社から独立したツールです。データ提供元の利用規約と改変版 npnp 3.1.0 の非商用ライセンスをご確認ください。</sub>
+</p>

@@ -1,60 +1,106 @@
-<div align="center">
+<h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="src/Lcsc2Ad.App/Assets/Crdito-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="src/Lcsc2Ad.App/Assets/Crdito.svg">
-    <img src="src/Lcsc2Ad.App/Assets/Crdito.svg" width="104" height="104" alt="CRDITO Logo">
-  </picture>
-  <h1>CRDITO</h1>
-  <p><strong>面向 Altium Designer 和 Cadence 的嘉立创器件库工具</strong></p>
-  <p>按型号或规格选料，核对符号、封装和 3D 模型，直接放置或批量建库。</p>
-  <p>
-    简体中文 · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a>
-  </p>
-  <p>
-    <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/latest"><img src="https://img.shields.io/github/v/release/AROLLCHEN/CRDITO-Releases?display_name=tag&style=flat-square&color=0969da" alt="最新版本"></a>
-    <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases"><img src="https://img.shields.io/github/downloads/AROLLCHEN/CRDITO-Releases/total?style=flat-square&color=1f883d" alt="下载量"></a>
-    <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4?style=flat-square" alt="Windows 10/11">
-    <img src="https://img.shields.io/badge/EDA-Altium%20%7C%20Cadence-a35c00?style=flat-square" alt="Altium Designer / Cadence">
-    <img src="https://img.shields.io/badge/license-Proprietary-555?style=flat-square" alt="专有许可证">
-  </p>
-  <p>
-    <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.14/CRDITO-Setup-1.0.14-win-x64.exe"><strong>下载 CRDITO 1.0.14</strong></a>
-    ·
-    <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/latest">查看发行说明</a>
-  </p>
-</div>
-
-## 快速开始
-
-1. 下载上方 **Windows x64 安装包**。支持 Windows 10/11，内含 .NET 运行时和转换工具。安装需管理员权限，可自选安装目录。
-2. 在顶栏选择 **AD** 或 **Cadence**。搜索立创编号或型号，例如 `C110074`；没有具体型号时，直接点“筛选”，按品类、规格、库存或价格缩小范围。
-3. 在四视图中核对实物图、原理图、封装和 3D 模型。可切换符号单元、测量焊盘间距，也可右键加入待导出清单。
-
-| 目标 | 放置 | 导出 |
-| --- | --- | --- |
-| Altium Designer | 打开可编辑的 SchDoc，点“放置到 AD”，再双击画布开始定位。轻量模式可双击器件，移入画布后单击落件。 | 独立生成或合并到 `.SchLib`、`.PcbLib`，无需启动 AD。 |
-| OrCAD Capture / Allegro | 打开原理图页，点“放置到 Capture”。确认当前单元后自动挂载下一单元，按 `Esc` 结束。 | 导出 Capture XML 和 Allegro SKILL；本机编译可分别保存 `.olb`、`.dra`、`.psm`、`.pad` 和 STEP。 |
-
-> **升级到 1.0.14 后使用 Capture**：先启动 Capture，在 CRDITO 的 Cadence 模式中点 **库管理 → 注册 Capture 放置脚本**（轻量模式点 **…**）。保存工程并重启 Capture。仅安装新版不会替换当前会话已加载的脚本。
-
-安装程序会尝试注册 AD 扩展，安装后请重启已打开的 AD。直接放置和 Cadence 原生编译需要相应的 EDA 软件与许可，安装包不含这些软件。
-
-## 1.0.14 更新
-
-- **多单元放置**：修复上一单元的鼠标松开事件误停下一单元的问题。运放符号给输入、输出、电源和单元字母分别留出空间。
-- **封装一致性**：Cadence 默认与 AD 使用同一份嘉立创专业版封装数据，保留焊盘方向、丝印线宽和极性标记。需要重新计算焊盘时可选 IPC-7352。
-- **库管理**：引用现有库文件，为一个 OLB 关联多个封装目录。选料时可直接查看引脚表、参数和匹配的封装。
-- **批量导出**：可粘贴 BOM、加入常用基础器件、查看导出历史。STEP、规格书和源数据可按导出模式选取。
+    <img src="src/Lcsc2Ad.App/Assets/Crdito.svg" width="42" height="42" align="absmiddle" alt="">
+  </picture> CRDITO
+</h1>
+<p align="center">
+  <strong>嘉立创器件库 · Altium Designer / Cadence</strong><br>
+  查参数、量封装、预览 3D。选好器件后，直接放进原理图，或整批导出到自己的库。
+</p>
+<p align="center">
+  <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.14/CRDITO-Setup-1.0.14-win-x64.exe"><strong>下载 Windows x64 版</strong></a>
+  &nbsp;·&nbsp; <a href="docs/user-guide.md">使用指南</a>
+  &nbsp;·&nbsp; <a href="https://github.com/AROLLCHEN/CRDITO/issues">问题反馈</a>
+</p>
+<p align="center"><sub><strong>简体中文</strong> &nbsp; · &nbsp; <a href="README.en.md">English</a> &nbsp; · &nbsp; <a href="README.ja.md">日本語</a></sub></p>
 
 <p align="center">
-  <img src="docs/images/opa2192-library-check.png" width="730" alt="OPA2192 的 Capture 双单元符号与 AD、Allegro 封装对照"><br>
-  <sub>OPA2192IDR：由 OLB、PcbLib 和 DRA 回读数据重绘，非编辑器截图。制板前请对照数据手册核查实际库文件。</sub>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/crdito-dark.png">
+    <img src="docs/images/crdito-light.png" width="100%" alt="STM32F030C8T6 的选料列表、封装尺寸和 AD 库导出入口">
+  </picture>
 </p>
 
-[详细操作指南](docs/user-guide.md) · [更新记录](CHANGELOG.md) · [反馈问题](https://github.com/AROLLCHEN/CRDITO/issues)
+## 选料与预览
 
-## 数据与许可
+**知道型号，直接搜。** 用立创编号、制造商型号或关键词查找器件。比如输入 `C23922`，选中 STM32F030C8T6，核对封装、库存和阶梯价格，点击「数据手册」查看原厂资料。
 
-在线查询和导出按需获取器件数据。请遵守数据来源及相关权利人的使用条款。CRDITO 是独立的互操作工具，未获上述厂商赞助或背书。
+**只有规格，从筛选开始。** 搜索框留空，点「筛选」，选择贴片电阻、0603 封装，再把阻值范围设为 1–10 kΩ。可以叠加品牌、库存、价格和数据手册条件，也能在本地库和收藏中筛选。
 
-© 2026 AROLLCHEN · [软件许可](LICENSE) · [第三方组件声明](docs/THIRD-PARTY-NOTICES.md)。随附的 npnp 3.1.0 修改版受非商业许可约束。
+- **原理图**：切换 `U?A`、`U?B` 等单元，核对引脚名称和编号。自动显示模式下，电阻、电容等优先显示标称值，芯片保留功能引脚名。
+- **PCB 封装**：点「尺寸 (mm)」查看外形，或用「工具 → 测量封装长度」量焊盘间距。测量可吸附中心、顶点和边缘，按 `Esc` 退出。
+- **四视图**：并排查看实物图、原理图、PCB 封装和 3D 模型。转动模型或切换顶视、底视，检查 1 脚方向和引出位置。
+
+## 在原理图中放置
+
+### Altium Designer
+
+打开工程中的 `.SchDoc`，在 CRDITO 底栏核对符号名和封装名。封装下拉框只列出当前选定库中的封装，可沿用工程库，也可指定其他 `.PcbLib`。
+
+- **标准模式**：点「放置到 AD」，在原理图画布内双击开始定位，再单击落件。
+- **轻量模式**：在「视图」中进入轻量模式，双击器件，移入 AD 画布，等器件跟随鼠标后单击落件。可开启「连续放置同一器件」，按 `Esc` 结束。
+
+### OrCAD Capture 与 Allegro
+
+首次使用或更换放置脚本时，先启动 Capture，在 CRDITO 的 Cadence 模式中选择 **库管理 → 注册 Capture 放置脚本**。轻量模式在右上角「…」中操作。保存工程，重启 Capture 并打开可编辑的原理图页。
+
+以双运放 `OPA2192IDR` 为例：在预览中选 A，点「放置到 Capture」，单击放下 A 后，B 会自动跟随鼠标。只需要 B 时，先切到 B 再放置。按 `Esc` 可提前结束。
+
+<p align="center">
+  <img src="docs/images/opa2192-library-check.png" width="560" alt="OPA2192 双单元原理图与两种 PCB 封装"><br>
+  <sub>OPA2192IDR · 上方是 Capture 的 A、B 单元，下方是 AD 与 Allegro 封装。按库文件回读结果重绘。</sub>
+</p>
+
+## 从 BOM 批量建库
+
+右键将器件加入「待导出清单」，可以跨多次搜索收集型号。已有 Excel 清单时，复制包含 **立创编号** 或 **LCSC Part #** 表头的区域，打开「批量导出 → 粘贴 BOM」。软件按编号去重，跳过明确标记为 DNP 的行。
+
+<table>
+  <tr>
+    <td width="37%" align="center"><img src="docs/images/compact-capture.png" alt="轻量模式 · Capture 放置"></td>
+    <td width="63%" align="center"><img src="docs/images/batch-export.png" alt="批量导出 · AD 库与可选文件"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>轻量模式 · Capture 放置</sub></td>
+    <td align="center"><sub>批量导出 · AD 库与可选文件</sub></td>
+  </tr>
+</table>
+
+| 目标 | 导出选项 |
+| --- | --- |
+| AD | 输出独立的 `.SchLib` 和 `.PcbLib`，合并到统一库，或追加到指定的一对库文件。 |
+| Capture | 新建 `.olb` 或合并到已有库。合并前关闭目标库；软件先备份，不覆盖同名符号。 |
+| Allegro | 启用本机编译，分别指定 `.dra`、`.pad` 和可选 `.psm` 的目录。未安装 Cadence 时可导出 Capture XML 与 Allegro SKILL 源文件。 |
+| 附加文件 | STEP 可单独保存。AD 导出还可选择原始符号与封装 JSON，或下载有直链的规格书 PDF。 |
+
+Cadence 默认与 AD 使用同一份嘉立创专业版焊盘和丝印数据。需要按标准重新计算时，可选 **IPC-7352**。制造前请按数据手册复核焊盘、孔槽、极性和模型方向。
+
+## 管理已有器件库
+
+从 **库管理 → 添加本地库文件** 引用已有库。打开符号库先看原理图，打开封装库直接看焊盘和丝印。移除引用不会删除原文件。
+
+- 一个 OLB 可以关联多个封装目录。若不同目录中有同名封装，可按完整路径为单个器件指定预览对象，不会改写源库。
+- 已下载的完整器件可从本地缓存复用。常用型号可按项目分类收藏，也可从「基础元器件」选取电阻、电容、二极管、连接器等。
+- 「导出历史」可按编号、目录或文件名查找结果，打开输出目录，或把器件重新加入待导出清单。
+
+<details>
+<summary><strong>安装与运行环境</strong></summary>
+
+Windows 10/11 x64，安装需管理员权限。安装包内含 .NET 运行时、转换工具及 AD 扩展，不含 EDA 软件和许可。安装时若 AD 已打开，请保存工程并重启 AD。直接放置和 Cadence 本机编译需要对应软件及许可。
+
+</details>
+
+<details>
+<summary><strong>快捷键与工程工具</strong></summary>
+
+按 `Ctrl+F` 聚焦搜索框。按住 `Ctrl` 点击可配置的顶部菜单项，可以修改快捷键并检查冲突。打开「工具 → 开关电源计算器」，可按 Buck、Boost 或反相 Buck-Boost 拓扑估算电感和输出电容，并查看公式、纹波及 ESR 的影响。
+
+</details>
+
+---
+
+<p align="center">
+  <a href="CHANGELOG.md">更新记录</a> · <a href="LICENSE">软件许可</a> · <a href="docs/THIRD-PARTY-NOTICES.md">第三方声明</a><br>
+  <sub>© 2026 AROLLCHEN · CRDITO 是独立的互操作工具。请遵守数据提供方条款，随附的 npnp 3.1.0 修改版受非商业许可约束。</sub>
+</p>
