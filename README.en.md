@@ -4,7 +4,7 @@
 <h1 align="center">From an LCSC part number to a placed symbol</h1>
 <p align="center">Inspect the product photo, schematic, footprint and 3D model together. Place in Altium Designer or OrCAD Capture, or turn a BOM into a library.</p>
 <p align="center">
-  <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.15/CRDITO-Setup-1.0.15-win-x64.exe"><strong>Download x64</strong></a>
+  <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.16/CRDITO-Setup-1.0.16-win-x64.exe"><strong>Download x64</strong></a>
   &nbsp;·&nbsp; <a href="docs/user-guide.md">Guide (中文)</a>
   &nbsp;·&nbsp; <a href="https://github.com/AROLLCHEN/CRDITO/issues">Issues</a>
 </p>
@@ -53,7 +53,7 @@ Open a project `.SchDoc`. Check the symbol and footprint names in the bottom bar
 
 ### OrCAD Capture and Allegro
 
-To register or replace the placement script, start Capture and select Cadence in CRDITO. Choose **库管理 → 注册 Capture 放置脚本** (under **…** in compact mode). Save your design, restart Capture and open an editable schematic page.
+To register or replace the placement script, start Capture and select Cadence in CRDITO. Choose **工具 → 注册 Capture 放置脚本** (under **…** in compact mode). Save your design, restart Capture and open an editable schematic page.
 
 For the dual op amp `OPA2192IDR`, preview A and select **放置到 Capture**. Click to place A and pick up B automatically. To place only B, start from its preview. Press `Esc` to stop early.
 
@@ -84,9 +84,13 @@ Right-click a result to queue it across searches. To import a spreadsheet select
 | Allegro | Enable local compilation and select separate folders for `.dra`, `.pad` and optional `.psm` files. Without Cadence, export Capture XML and Allegro SKILL source. |
 | Extras | Save STEP separately. AD export also offers raw symbol and footprint JSON and datasheet PDFs where direct links exist. |
 
-Cadence defaults to the same EasyEDA Pro pad and silkscreen geometry as AD. Choose **IPC-7352** to calculate standardized lands instead. Verify pads, slots, polarity and model orientation against the datasheet before fabrication.
+Cadence defaults to the same EasyEDA Pro pad and silkscreen geometry as AD. The alternative preserves the source pads and adjusts silkscreen and courtyard geometry. Verify pads, slots, polarity and model orientation against the datasheet before fabrication.
 
 ## Working with existing libraries
+
+**Personal library.** AD and Cadence share one catalog. Successful placements and exports add parts to it. Browsing and previewing parts leave the catalog unchanged. Under **库文件 → 添加**, select multiple folders or paste paths from a spreadsheet.
+
+**Private library.** Open **私有库** and select a synced folder, sign in to GitHub in your browser, or connect via WebDAV. For GitHub, install Git Credential Manager with Git for Windows and select a writable private repository. To restrict access to one repository, use a fine-grained token with Contents read and write permissions. Click **同步总库** on each computer to exchange missing parts and versions. This is a manual operation. Connecting only reads the directory.
 
 Use **库管理 → 添加本地库文件** to reference a library. Symbol files open in the schematic view; footprint files show pads and silkscreen. Removing a reference leaves the original file intact.
 
@@ -119,5 +123,5 @@ Choose Light, Dark, Jade, Sand, Ocean, Iris or the Windows setting in Settings �
 
 <p align="center">
   <a href="CHANGELOG.md">Changelog</a> · <a href="LICENSE">License</a> · <a href="docs/THIRD-PARTY-NOTICES.md">Third-party notices</a><br>
-  <sub>© 2026 AROLLCHEN · CRDITO is independent of the named vendors. Observe data provider terms and the non-commercial license for the modified npnp 3.1.0 backend.</sub>
+  <sub>© 2026 AROLLCHEN · CRDITO is independent of the named vendors. Observe data provider terms.</sub>
 </p>

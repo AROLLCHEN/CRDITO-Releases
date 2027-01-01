@@ -20,10 +20,8 @@ This notice does not change, replace, or restrict those terms.
 | Microsoft.Data.Sqlite.Core | 10.0.10 | MIT | https://github.com/dotnet/efcore |
 | SQLitePCLRaw | 3.0.3 | Apache-2.0 | https://github.com/ericsink/SQLitePCL.raw |
 | SQLite (via SourceGear.sqlite3) | 3.50.4.5 | Public Domain | https://sqlite.org/copyright.html |
-| NPNP | npnp.exe | Apache-2.0 | `external/npnp/LICENSE-APACHE` |
-| [npnp by Ref42](https://github.com/ref42/npnp) | 3.1.0 modified, crdito-pcb.exe | npnp Non-Commercial Share-Alike License v1.0 | licenses/npnp310.txt |
 
-The modified 3.1.0 backend is for non-commercial use only unless Ref42 gives prior written permission. Its source and license are available at https://github.com/AROLLCHEN/CRDITO/tree/v1.0.15/external/npnp310 and the legacy dependency is in external/npnp. Changes include combined AD export, pad handling, model alignment, STEP logo processing and English metadata commands.
+The historical source trees in `external/npnp` and `external/npnp310` retain their original attribution and licenses. They are archived separately and excluded from this build and installer.
 
 The packaged `OriginalCircuit.Altium` dependency is based on the upstream
 AltiumSharp repository. Its Apache-2.0 license is preserved at
@@ -46,7 +44,6 @@ The installed application includes the following full license texts in
 - `MIT.txt`
 - `BSD-3-Clause.txt`
 - `Apache-2.0-OriginalCircuit.Altium.txt`
-- `Apache-2.0-NPNP.txt`
 
 `Lay.Geometrics` 2.0.0 does not declare a license expression or license file in
 its NuGet package metadata. Its copyright is declared as 2024 e-s.team. It is

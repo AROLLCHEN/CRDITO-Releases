@@ -4,7 +4,7 @@
 <h1 align="center">LCSC 部品の検索から回路図への配置まで</h1>
 <p align="center">実物写真、回路図、フットプリント、3D モデルを同時に確認。Altium Designer や OrCAD Capture への配置と BOM からの一括出力に対応します。</p>
 <p align="center">
-  <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.15/CRDITO-Setup-1.0.15-win-x64.exe"><strong>ダウンロード</strong></a>
+  <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.16/CRDITO-Setup-1.0.16-win-x64.exe"><strong>ダウンロード</strong></a>
   &nbsp;·&nbsp; <a href="docs/user-guide.md">ガイド (中)</a>
   &nbsp;·&nbsp; <a href="https://github.com/AROLLCHEN/CRDITO/issues">不具合報告</a>
 </p>
@@ -53,7 +53,7 @@ OPA4277UA のユニット A。入力、出力、電源ピンの表示位置を�
 
 ### OrCAD Capture / Allegro
 
-初回またはスクリプトの入れ替え時は Capture を起動します。CRDITO の Cadence モードで **库管理 → 注册 Capture 放置脚本** を選びます。軽量モードでは右上の「…」にあります。設計を保存して Capture を再起動し、編集可能な回路図を開いてください。
+初回またはスクリプトの入れ替え時は Capture を起動します。CRDITO の Cadence モードで **工具 → 注册 Capture 放置脚本** を選びます。軽量モードでは右上の「…」にあります。設計を保存して Capture を再起動し、編集可能な回路図を開いてください。
 
 デュアルオペアンプ `OPA2192IDR` を例に、プレビューで A を選び、「放置到 Capture」を押します。A を配置すると自動的に B へ移ります。B だけを使う場合は先に B を選択します。`Esc` で途中終了できます。
 
@@ -84,9 +84,13 @@ OPA4277UA のユニット A。入力、出力、電源ピンの表示位置を�
 | Allegro | ローカルでコンパイルし、`.dra`、`.pad`、必要に応じて `.psm` の保存先を分けられます。Cadence がなくても Capture XML と Allegro SKILL を出力できます。 |
 | 関連資料 | STEP を個別に保存できます。AD 出力ではシンボルとフットプリントの元 JSON、直接リンクのある仕様書 PDF も選べます。 |
 
-Cadence でも既定で AD と同じ EasyEDA Pro のパッドとシルク形状を使います。規格に沿って再計算するには **IPC-7352** を選びます。製造前にはパッド、長穴、極性、モデルの向きをデータシートと照合してください。
+Cadence でも既定で AD と同じ EasyEDA Pro のパッドとシルク形状を使います。パッドを維持したままシルクと占有領域を調整することもできます。製造前にはパッド、長穴、極性、モデルの向きをデータシートと照合してください。
 
 ## 既存ライブラリーの管理
+
+**個人ライブラリー**　AD と Cadence で同じ部品一覧を使えます。配置またはエクスポートに成功した部品だけが登録されます。検索やプレビューでは登録されません。「库文件 → 添加」では複数のフォルダーを選択したり、表計算ソフトからパスを貼り付けたりできます。
+
+**プライベートライブラリー**　「私有库」で同期フォルダーを選択するか、GitHub または WebDAV に接続します。GitHub では Git for Windows 付属の Git Credential Manager でブラウザー認証を行い、書き込み可能な非公開リポジトリを選択します。対象を 1 件に限る場合は、そのリポジトリの Contents 読み書き権限を持つトークンを使います。接続時は一覧の読み取りだけを行います。各 PC で「同步总库」を押すと、不足している部品とバージョンが同期されます。
 
 「库管理 → 添加本地库文件」で既存ファイルを参照します。シンボルライブラリーでは回路図、フットプリントライブラリーではパッドとシルクを表示します。参照を解除しても元ファイルは削除されません。
 
@@ -119,5 +123,5 @@ Windows 10/11 x64 対応。インストーラーは管理者権限で実行し�
 
 <p align="center">
   <a href="CHANGELOG.md">変更履歴</a> · <a href="LICENSE">ライセンス</a> · <a href="docs/THIRD-PARTY-NOTICES.md">第三者ライセンス</a><br>
-  <sub>© 2026 AROLLCHEN · CRDITO は各社から独立したツールです。データ提供元の利用規約と改変版 npnp 3.1.0 の非商用ライセンスをご確認ください。</sub>
+  <sub>© 2026 AROLLCHEN · CRDITO は各社から独立したツールです。データ提供元の利用規約をご確認ください。</sub>
 </p>
