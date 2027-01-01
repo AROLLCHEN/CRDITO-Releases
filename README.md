@@ -4,7 +4,7 @@
 <h1 align="center">嘉立创器件，从选型到原理图</h1>
 <p align="center">在一张工作台上核对实物、符号、封装和 3D 模型。直接放进 Altium Designer 或 OrCAD Capture，也可以按 BOM 批量建库。</p>
 <p align="center">
-  <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.16/CRDITO-Setup-1.0.16-win-x64.exe"><strong>下载 Windows x64 版</strong></a>
+  <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.17/CRDITO-Setup-1.0.17-win-x64.exe"><strong>下载 Windows x64 版</strong></a>
   &nbsp;·&nbsp; <a href="docs/user-guide.md">使用指南</a>
   &nbsp;·&nbsp; <a href="https://github.com/AROLLCHEN/CRDITO/issues">问题反馈</a>
 </p>

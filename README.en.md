@@ -4,7 +4,7 @@
 <h1 align="center">From an LCSC part number to a placed symbol</h1>
 <p align="center">Inspect the product photo, schematic, footprint and 3D model together. Place in Altium Designer or OrCAD Capture, or turn a BOM into a library.</p>
 <p align="center">
-  <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.16/CRDITO-Setup-1.0.16-win-x64.exe"><strong>Download x64</strong></a>
+  <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.17/CRDITO-Setup-1.0.17-win-x64.exe"><strong>Download x64</strong></a>
   &nbsp;·&nbsp; <a href="docs/user-guide.md">Guide (中文)</a>
   &nbsp;·&nbsp; <a href="https://github.com/AROLLCHEN/CRDITO/issues">Issues</a>
 </p>

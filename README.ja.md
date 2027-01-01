@@ -4,7 +4,7 @@
 <h1 align="center">LCSC 部品の検索から回路図への配置まで</h1>
 <p align="center">実物写真、回路図、フットプリント、3D モデルを同時に確認。Altium Designer や OrCAD Capture への配置と BOM からの一括出力に対応します。</p>
 <p align="center">
-  <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.16/CRDITO-Setup-1.0.16-win-x64.exe"><strong>ダウンロード</strong></a>
+  <a href="https://github.com/AROLLCHEN/CRDITO-Releases/releases/download/v1.0.17/CRDITO-Setup-1.0.17-win-x64.exe"><strong>ダウンロード</strong></a>
   &nbsp;·&nbsp; <a href="docs/user-guide.md">ガイド (中)</a>
   &nbsp;·&nbsp; <a href="https://github.com/AROLLCHEN/CRDITO/issues">不具合報告</a>
 </p>
